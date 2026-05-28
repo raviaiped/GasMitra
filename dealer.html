@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GasMitra AI - Dealer Portal</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="dealer.css">
+</head>
+<body class="theme-dark">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar glass-panel">
+        <div class="logo">
+            <i class="ph ph-fire-simple logo-icon"></i>
+            <h2>GasMitra <span class="accent-text">Dealer</span></h2>
+        </div>
+        <nav class="side-nav">
+            <button class="nav-btn active" data-view="overview"><i class="ph ph-squares-four"></i> Overview</button>
+            <button class="nav-btn" data-view="dispatch"><i class="ph ph-truck"></i> Fleet & Dispatch</button>
+            <button class="nav-btn" data-view="inventory"><i class="ph ph-stack"></i> Inventory AI</button>
+            <button class="nav-btn" data-view="ekyc"><i class="ph ph-identification-card"></i> eKYC Verification</button>
+            <button class="nav-btn" data-view="revenue"><i class="ph ph-chart-line-up"></i> Revenue</button>
+        </nav>
+        <div class="user-profile">
+            <img src="https://ui-avatars.com/api/?name=Balaji+Agencies&background=10b981&color=fff&rounded=true" id="dealer-avatar" alt="Dealer Profile">
+            <div>
+                <h4 id="dealer-name-display">Balaji Agencies</h4>
+                <span class="status-badge">Active</span>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+        <!-- Topbar -->
+        <header class="topbar glass-panel">
+            <div style="display:flex; align-items:center; gap: 24px;">
+                <div class="search-bar">
+                    <i class="ph ph-magnifying-glass"></i>
+                    <input type="text" placeholder="Search orders, customers, or riders...">
+                </div>
+                <select id="dealer-switcher" class="glass-select" onchange="switchDealer(this.value)">
+                    <option value="d1">Balaji Agencies</option>
+                    <option value="d2">Metro Gas Services</option>
+                    <option value="d3">Sri Sai Gas</option>
+                </select>
+            </div>
+            <div class="topbar-actions">
+                <button class="icon-btn"><i class="ph ph-bell"></i><span class="notification-dot"></span></button>
+                <button class="icon-btn" onclick="window.location.href='index.html'" title="Switch to Consumer App"><i class="ph ph-device-mobile"></i></button>
+            </div>
+        </header>
+
+        <!-- Dynamic View Container -->
+        <div id="dealer-content">
+            <!-- Injected by JS -->
+        </div>
+    </main>
+
+    <!-- Manual Order Modal -->
+    <div id="manual-order-modal" class="modal-overlay">
+        <div class="modal-content glass-card">
+            <div class="modal-header">
+                <h3><i class="ph ph-plus-circle text-accent"></i> New Manual Booking</h3>
+                <button class="icon-btn" onclick="closeManualOrderModal()" style="width: 32px; height: 32px;"><i class="ph ph-x"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Customer Name</label>
+                    <input type="text" id="mo-name" placeholder="Enter customer name">
+                </div>
+                <div class="form-group">
+                    <label>Area / Location</label>
+                    <input type="text" id="mo-area" placeholder="Enter delivery area">
+                </div>
+                <div class="form-group">
+                    <label>Order Type</label>
+                    <select id="mo-type" class="glass-select" style="width: 100%;">
+                        <option value="Standard">Standard Refill (14.2kg)</option>
+                        <option value="New">New Connection</option>
+                        <option value="Commercial">Commercial (19kg)</option>
+                    </select>
+                </div>
+                <button class="btn btn-primary" style="width: 100%; margin-top: 16px; display:flex; justify-content:center;" onclick="submitManualOrder()">Create Order</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="dealer.js"></script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GasMitra AI</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons (Premium modern icons) -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body class="theme-dark">
+    <!-- Background Elements -->
+    <div class="bg-shape shape-1"></div>
+    <div class="bg-shape shape-2"></div>
+    <div class="bg-shape shape-3"></div>
+
+    <div class="app-container glass-panel">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo">
+                <i class="ph ph-fire-simple logo-icon"></i>
+                <h1>GasMitra <span class="accent-text">AI</span></h1>
+            </div>
+            <div class="user-profile">
+                <img src="https://ui-avatars.com/api/?name=Ravi+Kumar&background=3b82f6&color=fff&rounded=true" alt="User Profile" class="avatar">
+            </div>
+        </header>
+
+        <!-- Dynamic Content Area -->
+        <main id="app-content">
+            <!-- Content will be injected here via app.js -->
+        </main>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav glass-nav">
+            <button class="nav-btn active" data-view="dashboard">
+                <i class="ph ph-squares-four"></i>
+                <span>Home</span>
+            </button>
+            <button class="nav-btn" data-view="prediction">
+                <i class="ph ph-chart-line-up"></i>
+                <span>Predict</span>
+            </button>
+            <button class="nav-btn center-btn" data-view="book">
+                <div class="center-btn-inner">
+                    <i class="ph ph-gas-pump"></i>
+                </div>
+            </button>
+            <button class="nav-btn" data-view="tracking">
+                <i class="ph ph-map-pin-line"></i>
+                <span>Track</span>
+            </button>
+            <button class="nav-btn" data-view="settings">
+                <i class="ph ph-user"></i>
+                <span>Profile</span>
+            </button>
+            <button class="nav-btn" data-view="ekyc">
+                <i class="ph ph-identification-card"></i>
+                <span>eKYC</span>
+            </button>
+        </nav>
+    </div>
+
+    <script src="app.js?v=final"></script>
+</body>
+</html>
